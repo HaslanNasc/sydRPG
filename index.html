@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#078ecb"><meta name="description" content="Sydney — nossa comunidade, novidades, plataformas e eventos.">
+  <title>SWYD Sydney — Comunidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-glow glow-one"></div><div class="sky-glow glow-two"></div>
+  <main class="page-shell">
+    <header class="hero" id="inicio">
+      <div class="top-pill location-pill"><span class="pin">⌖</span><div><small>Comunidade</small><strong>SWYD · Sydney</strong><span id="clock">--:--:--</span></div></div>
+      <div class="brand-wrap"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><span class="tiny-star star-a">✦</span><span class="tiny-star star-b">✧</span>
+        <div class="brand-mark" id="brandMark" aria-label="SWYD Sydney"><span class="brand-main">Syd</span><span class="brand-sub">sydney</span><small class="brand-year">NAM 2026</small></div>
+      </div>
+      <button class="top-pill weather-pill" id="weatherButton" type="button" aria-label="Alterar clima"><span id="weatherIcon" class="weather-icon">☔</span><span class="weather-copy"><strong><span id="temperature">17</span>°C</strong><small id="weatherLabel">Chuva leve</small></span><span class="chevron">⌄</span></button>
+      <div class="weather-menu" id="weatherMenu" hidden>
+        <div class="weather-menu-head">Clima da comunidade</div>
+        <div class="weather-options" id="weatherOptions"></div>
+        <label class="temp-edit">Temperatura <input id="tempInput" type="number" min="-30" max="60" value="17"> °C</label>
+        <button class="save-weather" id="saveWeather">Salvar clima</button>
+      </div>
+      <a class="scroll-cue" href="#novidades" aria-label="Ir para novidades">⌄<span>⌄</span></a>
+    </header>
+
+    <section class="glass-panel news-panel" id="novidades">
+      <div class="section-heading"><div class="heading-left"><span class="heading-icon">♧</span><h2>Novidades</h2></div><div class="dots" id="newsDots" aria-label="Navegação do carrossel"></div></div>
+      <div class="news-track" id="newsTrack"></div>
+      <div class="news-controls"><button id="newsPrev" aria-label="Novidades anteriores">‹</button><button id="newsNext" aria-label="Próximas novidades">›</button></div>
+    </section>
+
+    <section class="platform-section" id="plataformas">
+      <div class="section-heading platform-heading"><div class="heading-left"><span class="grid-icon">▦</span><h2>Nossas Plataformas</h2></div><div class="platform-nav"><button id="platformPrev" aria-label="Plataformas anteriores">‹</button><button id="platformNext" aria-label="Próximas plataformas">›</button></div></div>
+      <div class="platform-window"><div class="platform-track" id="platformTrack"></div></div>
+      <div class="platform-progress"><span id="platformProgress"></span></div>
+    </section>
+
+    <section class="glass-panel calendar-panel" id="calendario">
+      <div class="calendar-heading"><div class="heading-left"><span class="calendar-icon">▦</span><h2>Calendário de Eventos</h2></div><div class="month-switch"><button id="monthPrev" aria-label="Mês anterior">‹</button><strong id="monthLabel">Dezembro 2026</strong><button id="monthNext" aria-label="Próximo mês">›</button></div></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="calendar-bottom"><span id="eventCount">Eventos da comunidade</span><button class="add-event" id="addEvent">＋ Adicionar evento</button></div>
+    </section>
+
+    <footer class="footer"><div class="footer-rule"></div><div class="footer-sign"><span class="heart">♡</span><span>My Be Awren</span><span class="dash">—</span></div><p>OBRIGADO POR FAZER PARTE DA NOSSA COMUNIDADE! <span>♥</span></p></footer>
+  </main>
+
+  <dialog id="eventDialog" class="modal"><form method="dialog" id="eventForm"><div class="modal-title"><h3 id="dialogTitle">Novo evento</h3><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div>
+    <label>Nome do evento<input id="eventName" maxlength="60" required placeholder="Ex.: Encontro da comunidade"></label>
+    <div class="form-row"><label>Data<input id="eventDate" type="date" required></label><label>Categoria<select id="eventType"><option value="event">Evento</option><option value="recruit">Recrutamento</option><option value="holiday">Especial</option></select></label></div>
+    <label>Link (opcional)<input id="eventLink" type="url" placeholder="https://..."></label>
+    <input type="hidden" id="eventId"><div class="modal-actions"><button type="button" class="delete-event" id="deleteEvent" hidden>Excluir</button><button class="save-event" id="saveEvent" value="default">Salvar evento</button></div>
+  </form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
