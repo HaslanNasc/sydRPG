@@ -27,7 +27,12 @@
   let platformOffset=0;
   function platformVisible(){return matchMedia('(max-width:760px)').matches?2:4;}
   function movePlatforms(dir){const max=Math.max(0,cfg.platforms.length-platformVisible());platformOffset=Math.max(0,Math.min(max,platformOffset+dir));const card=$('platformTrack').querySelector('.platform-card');if(!card)return;const gap=15;const step=card.getBoundingClientRect().width+gap;$('platformTrack').style.transform=`translateX(${-platformOffset*step}px)`;$('platformProgress').style.width=`${Math.min(100,platformVisible()/cfg.platforms.length*100)}%`;}
-  $('platformPrev').onclick=()=>movePlatforms(-1);$('platformNext').onclick=()=>movePlatforms(1);window.addEventListener('resize',()=>{platformOffset=0;movePlatforms(0)});movePlatforms(0);
+  $('platformPrev').onclick=()=>movePlatforms(-1);$('platformNext').onclick=()=>movePlatforms(1);
+  // Arraste horizontal no carrossel de plataformas (útil em webviews móveis).
+  let platformTouchStart=null;
+  $('platformTrack').addEventListener('touchstart',e=>{platformTouchStart=e.touches[0].clientX;},{passive:true});
+  $('platformTrack').addEventListener('touchend',e=>{if(platformTouchStart===null)return;const delta=e.changedTouches[0].clientX-platformTouchStart;if(Math.abs(delta)>35)movePlatforms(delta<0?1:-1);platformTouchStart=null;},{passive:true});
+  window.addEventListener('resize',()=>{platformOffset=0;movePlatforms(0)});movePlatforms(0);
 
   let events=[];try{const saved=JSON.parse(localStorage.getItem('sydney-events')||'null');events=Array.isArray(saved)?saved:cfg.events.map(e=>({...e}));}catch{events=cfg.events.map(e=>({...e}));}
   let visibleMonth=new Date(2026,11,1),editingId=null;
